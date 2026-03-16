@@ -1,0 +1,15 @@
+*.pt
+*.weights
+*.mp4
+*.zip
+*.jpg
+*.png
+
+snapshots/
+dataset/
+license_object_detection/
+
+__pycache__/
+*.pyc
+venv/
+.env

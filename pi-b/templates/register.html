@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Member Registration</title>
+  <link rel="stylesheet" href="/static/register.css" />
+</head>
+<body>
+
+<a href="/" class="back-link">← Back to Dashboard</a>
+
+<div class="card">
+  <div class="card-header">
+    <h2>👤 Member Registration</h2>
+    <p>Register RFID & License Plate</p>
+  </div>
+
+  <div class="card-body">
+    <label>Full Name</label>
+    <input id="name" type="text" placeholder="Enter full name" />
+
+    <label>License Plate</label>
+    <input id="plate" type="text" placeholder="ABC-1234" />
+
+    <label>RFID UID</label>
+    <input id="uid" type="text" placeholder="Enter RFID UID" />
+
+    <button onclick="scanUID()">Scan RFID</button>
+    <button onclick="registerMember()">Register Member</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <div class="card-footer">
+    All member information is securely stored and encrypted
+  </div>
+</div>
+
+<script src="/static/register.js"></script>
+</body>
+</html>

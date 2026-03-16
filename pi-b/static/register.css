@@ -1,0 +1,83 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f6ff, #e8f0ff);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-link {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.card {
+  width: 380px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-body label {
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+  margin-top: 15px;
+}
+
+.card-body input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.card-body button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.card-body button:hover {
+  opacity: 0.9;
+}
+
+.card-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  padding: 15px;
+  background: #f8fafc;
+}
+
+#msg {
+  text-align: center;
+  margin-top: 10px;
+  color: green;
+}

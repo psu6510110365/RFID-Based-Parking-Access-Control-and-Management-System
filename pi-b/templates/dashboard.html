@@ -1,0 +1,171 @@
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Parking System Monitor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard">
+
+<header class="topbar">
+  <div class="title">
+    🚗 Parking System Monitor
+    <span>Real-time parking activity tracking</span>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="/current" class="btn">🚘 Current Parked</a>
+    <a href="/register" class="btn">+ Register Vehicle</a>
+  </div>
+</header>
+
+
+<!-- ================= SUMMARY ================= -->
+<section class="stats">
+
+  <div class="card blue">
+    <h3>Total Entries</h3>
+    <h1 id="total">0</h1>
+  </div>
+
+  <div class="card green">
+    <h3>Allowed</h3>
+    <h1 id="allowed">0</h1>
+  </div>
+
+  <div class="card red">
+    <h3>Denied</h3>
+    <h1 id="denied">0</h1>
+  </div>
+
+  <div class="card yellow" id="memberCard">
+    <h3>Member Parked</h3>
+    <h1 id="memberCount">0</h1>
+    <small>Available: <span id="memberAvailable">0</span></small>
+  </div>
+
+  <div class="card orange" id="guestCard">
+    <h3>Guest Parked</h3>
+    <h1 id="guestCount">0</h1>
+    <small>Available: <span id="guestAvailable">0</span></small>
+  </div>
+
+</section>
+
+
+<!-- ================= CAMERA + LATEST ================= -->
+<section class="live-box">
+
+  <div class="camera">
+    <h2>📷 Live Camera</h2>
+    <img src="http://192.168.1.10:7001/video">
+  </div>
+
+  <div class="last-plate">
+    <h2>🚘 Latest Detection</h2>
+    <img id="lastImage" src="/static/no-image.png" />
+    <h3 id="lastPlate">-</h3>
+    <p id="lastStatus">Waiting...</p>
+  </div>
+
+</section>
+
+
+<!-- ================= CHART CONTROLS ================= -->
+<div class="chart-controls">
+  <div class="date-box">
+    <label>Select Date</label>
+    <input type="date" id="selectDate" onchange="loadByDate()" />
+  </div>
+
+  <div class="mode-buttons">
+    <button onclick="setMode('daily')">Today</button>
+    <button onclick="setMode('monthly')">This Month</button>
+  </div>
+</div>
+
+
+<!-- ================= CHART ================= -->
+<section class="chart-box">
+  <h2>📊 Activity Overview</h2>
+  <canvas id="activityChart"></canvas>
+</section>
+
+
+<!-- ================= AI ANALYTICS ============= -->
+<section class="analytics-box">
+  <h2>🧠 Smart Parking Intelligence</h2>
+
+  <div class="ai-grid">
+
+    <div class="ai-card">
+      <h3>Peak Hour</h3>
+      <p id="peakHour">-</p>
+    </div>
+
+    <div class="ai-card">
+      <h3>Avg / Hour</h3>
+      <p id="avgHour">-</p>
+    </div>
+
+    <div class="ai-card">
+      <h3>Next Hour Prediction</h3>
+      <p id="predictHour">-</p>
+    </div>
+
+    <div class="ai-card">
+      <h3>Member Ratio</h3>
+      <p id="memberRatio">-</p>
+    </div>
+
+    <div class="ai-card">
+      <h3>Guest Ratio</h3>
+      <p id="guestRatio">-</p>
+    </div>
+
+    <div class="ai-card">
+      <h3>Avg Duration</h3>
+      <p id="avgDuration">-</p>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:20px;">Hourly Heatmap</h3>
+  <div id="heatmap" class="heatmap"></div>
+
+</section>
+
+
+<!-- ================= TABLE ================= -->
+<section class="table-box">
+  <h2>🕒 Recent Activity</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>License Plate</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Channel</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="log-table"></tbody>
+  </table>
+
+  <!-- Exit Section -->
+  <div class="exit-section">
+    <h3>🚗 Simulate Exit</h3>
+    <input type="text" id="exitPlate" placeholder="Enter plate number">
+    <button onclick="simulateExit()">Mark as Exit</button>
+  </div>
+
+</section>
+
+
+<script src="/static/dashboard.js"></script>
+
+</body>
+</html>

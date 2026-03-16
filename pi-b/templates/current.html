@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Current Parked Vehicles</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="dashboard">
+
+<header class="topbar">
+  <div class="title">
+    🚗 Currently Parked Vehicles
+    <span>Real-time occupancy monitoring</span>
+  </div>
+  <a href="/" class="btn">← Back to Dashboard</a>
+</header>
+
+<section class="table-box">
+  <h2>🚘 Vehicles Inside Parking</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Plate</th>
+        <th>Channel</th>
+        <th>Entry Time</th>
+        <th>Minutes Parked</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="current-table"></tbody>
+  </table>
+</section>
+
+<script>
+function loadCurrent(){
+
+    fetch("/api/current_parked")
+    .then(res=>res.json())
+    .then(data=>{
+
+        const table = document.getElementById("current-table");
+        table.innerHTML = "";
+
+        data.forEach(car=>{
+            const row = `
+                <tr>
+                    <td>${car.plate}</td>
+                    <td>${car.channel}</td>
+                    <td>${car.entry_time}</td>
+                    <td>${car.minutes} min</td>
+                    <td>
+                        <button class="exit-btn"
+                            onclick="exitCar('${car.plate}')">
+                            Exit
+                        </button>
+                    </td>
+                </tr>
+            `;
+            table.innerHTML += row;
+        });
+
+    });
+}
+
+function exitCar(plate){
+
+    fetch("/api/exit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({plate_no:plate})
+    })
+    .then(()=>loadCurrent());
+}
+
+setInterval(loadCurrent,3000);
+loadCurrent();
+</script>
+
+</body>
+</html>
